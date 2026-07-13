@@ -1,55 +1,80 @@
-# WeShuttle - Analytics Dashboard
+# WeShuttle — Analytics Dashboard 📊
 
-## 1. Link al deploy de producción
-**🔗 https://etapa-3-analytics-dashboard-weshutt.vercel.app** *(o la URL de producción correspondiente a su despliegue)*
+### 🏢 Central Inteligente de Monitoreo Consolidado y Business Intelligence
+
+**WeShuttle Analytics Dashboard** es el centro de control operativo y analítico del ecosistema WeShuttle. Actúa como una plataforma unificada encargada de recopilar, cruzar y visualizar en tiempo real métricas críticas de reputación, demanda y finanzas provenientes de las cuatro aplicaciones satélites del ecosistema: **Rider App**, **Driver App**, **Payments App** y **Feedback App**.
+
+Desarrollada bajo una filosofía **stateless (sin persistencia propia)**, la aplicación garantiza consistencia absoluta de los datos mediante agregación en tiempo real y comunicación segura de servidor a servidor.
 
 ---
 
-## 2. Listado de usuarios disponibles
+## 🚀 Despliegue y Acceso Corporativo
 
-| Perfil | Email | Contraseña | Vistas Accesibles |
+* **🔗 URL de Producción:** [https://etapa-3-analytics-dashboard-weshutt.vercel.app](https://etapa-3-analytics-dashboard-weshutt.vercel.app)
+* **🔒 Restricción perimetral:** La plataforma está restringida exclusivamente para operadores con rol de **Administrador**. Cualquier intento de ingreso por parte de usuarios finales (Pasajeros o Conductores) es interceptado por las políticas de control de Clerk y redireccionado automáticamente al módulo de accesos no autorizados (`/unauthorized`).
+
+### 🔑 Credenciales de Auditoría para Pruebas:
+
+| Perfil | Email de Prueba | Contraseña | Nivel de Acceso |
 | :--- | :--- | :--- | :--- |
-| **Administrador** | admin+clerk_test@iaw.com | iawuser# | Acceso Completo (Dashboard, Ratings, Riders, Drivers, Settings) |
-
-*Nota: La aplicación está restringida exclusivamente para administradores. Cualquier otro rol (como Pasajero o Conductor) que intente ingresar será rechazado y redireccionado automáticamente a la pantalla de `/unauthorized`.*
+| **Administrador** | `admin+clerk_test@iaw.com` | `iawuser#` | **Acceso Completo** (Dashboard, Payments, Ratings, Riders, Drivers, Settings) |
 
 ---
 
-## 3. Instrucciones para utilizar la aplicación
+## 📸 Recorrido Visual de las Secciones
 
-1. Ingrese al enlace del dashboard.
-2. Inicie sesión mediante la ventana de autenticación corporativa provista por **Clerk**.
-3. Utilice las credenciales de **Administrador** provistas anteriormente. Si ingresa con otra cuenta sin privilegios de administrador, el sistema lo redireccionará a una pantalla informativa de acceso no autorizado (`/unauthorized`).
-4. Una vez dentro, explore las distintas secciones navegando a través del menú lateral:
-   * **Dashboard:** Vista consolidada de reservas totales, usuarios activos, finanzas y gráficos integrados de demanda y estado.
-   * **Ratings:** Auditoría en tiempo real de calificaciones, comentarios críticos (de 1 y 2 estrellas) y rankings de usuarios.
-   * **Riders:** Métricas operativas de pasajeros, destinos más elegidos y segmentación de usuarios (VIP, en riesgo).
-   * **Drivers:** Análisis de reputación y calidad del servicio del plantel de choferes.
-   * **Settings:** Configuración visual para alternar cómodamente entre el modo claro y modo oscuro.
+### Paneles Operativos Principales
+Aquí se consolidan las métricas clave de salud financiera, flujos de caja distribuidos y auditoría reactiva de comentarios críticos.
 
----
+| Dashboard Consolidado (Demanda) | Módulo de Finanzas (Payments) | Auditoría de Reputación (Ratings) |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/6b58d692-c76f-4358-81a9-1cebc74dc5ae" width="100%" alt="Dashboard Demanda" /> | <img src="https://github.com/user-attachments/assets/9cfb1b43-2002-4c70-8541-e0239beb39f2" width="100%" alt="Módulo Payments" /> | <img src="https://github.com/user-attachments/assets/628095a6-2264-475e-9515-82a80953f49e" width="100%" alt="Auditoría Ratings" /> |
 
-## 4. Descripción de la Aplicación y Detalles Estéticos
+### Segmentación, Gestión de Flota y Configuración
+Paneles dedicados al análisis granular de usuarios, choferes y personalización de la interfaz operativa.
 
-El **WeShuttle Analytics Dashboard** es una central inteligente de monitoreo consolidado diseñada para brindar visibilidad en tiempo real a los administradores de la plataforma. La aplicación recopila y unifica datos clave de reputación, demanda y finanzas provenientes directamente de las aplicaciones satélites del ecosistema (*Rider App*, *Driver App*, *Payments App* y *Feedback App*).
+| Métricas de Pasajeros (Riders VIP) | Análisis de Reputación de Choferes (Drivers) |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/00db546a-f8d5-411b-85f2-470adaf1f64c" width="100%" alt="Métricas Riders" /> | <img src="https://github.com/user-attachments/assets/6a929d34-c3ec-4418-b6d8-767148ecf571" width="100%" alt="Reputación Drivers" /> |
 
-### Aspectos Destacados y Detalles Estéticos:
-* **Control de Tema Visual (Light / Dark Mode):** Soporte completo para modo oscuro y modo claro desde la sección de configuración, adaptando los contrastes de textos y gráficos para asegurar la legibilidad del operador.
-* **Micro-animaciones y Visualizaciones Dinámicas:** Gráficos adaptativos y fluidos utilizando la librería **Recharts** (con aceleración por hardware en tooltips y cursores SVG) para visualizar tendencias sin interrupciones.
-* **Resiliencia ante Caídas (Tolerance Failover):** Cuenta con un sistema de estado de red. Si algún microservicio está temporalmente caído o incomunicado, el dashboard lo detecta y muestra indicadores visuales de `Offline` en la cabecera, continuando su funcionamiento con los datos disponibles en lugar de colapsar la aplicación.
+| Panel de Configuración (Settings / Control de Contraste) |
+| :---: |
+| <img src="https://github.com/user-attachments/assets/f0a0639f-1541-48f0-8dca-56222348f57a" width="100%" alt="Settings Mode" /> |
 
 ---
 
-## 5. Captura de Datos y Funcionamiento en Tiempo Real
+## 🛠️ Tech Stack (Ecosistema Tecnológico)
 
-A diferencia de las demás aplicaciones del ecosistema, esta app no utiliza una base de datos propia. Toda la información se recopila y consolida en tiempo real mediante peticiones directas (API endpoints) a los microservicios externos (Rider App, Driver App, Payments App y Feedback App), cruzando datos de reservas, transacciones e historial de feedback.
-
-### Seguridad en la Integración:
-* Todas las llamadas a las APIs externas se protegen mediante el envío de cabeceras de autorización en servidor (`Authorization: Bearer <Key>`), garantizando que la extracción de datos sensibles esté restringida al dashboard autorizado.
+* **Framework:** Next.js 15 (App Router) con TypeScript para asegurar la robustez de los contratos de interfaces.
+* **Visualización de Datos:** **Recharts** (Gráficos dinámicos SVG con aceleración por hardware en tooltips y cursores).
+* **Autenticación & RBAC:** **Clerk Auth** para el Control de Acceso Basado en Roles (Role-Based Access Control).
+* **Estilos:** Tailwind CSS con arquitectura de tokens de diseño adaptativos.
+* **Despliegue:** Vercel Pro.
 
 ---
 
-## 6. Limitaciones de la Aplicación y Decisiones de Diseño
+## 🧠 Decisiones de Diseño & Desafíos Técnicos Resueltos
 
-* **Decisión de Diseño de Arquitectura Sin Base de Datos:** Por motivos de diseño práctico, optimización de costos y consistencia de datos, se decidió prescindir de una base de datos independiente para el dashboard. En su lugar, se optó por un modelo de agregación en tiempo real. Esto elimina la necesidad de sincronización de datos redundantes (evitando problemas de inconsistencia o desfajes de información entre bases de datos) y reduce drásticamente el costo de infraestructura y desarrollo del proyecto.
+### 1. Arquitectura de Agregación Real-Time y Stateless
+Por motivos de optimización de infraestructura, consistencia de datos y reducción de costos, se tomó la decisión de **prescindir de una base de datos independiente** para el dashboard. 
+* **El desafío:** Consolidar datos de 4 microservicios distintos sin generar desfasajes de información o redundancias.
+* **La solución:** Implementar un modelo de agregación en caliente. El dashboard funciona como un orquestador que realiza peticiones directas vía API a las apps satélites al momento de la carga de la vista, eliminando la necesidad de procesos complejos de sincronización o tareas en segundo plano (*cron jobs*).
 
+### 2. Resiliencia Perimetral y Tolerancia a Fallos (Tolerance Failover)
+En un ecosistema distribuido, la caída de un servicio no puede derribar toda la plataforma de analítica. El dashboard cuenta con un sistema reactivo de monitoreo de estado de red.
+* Si un microservicio externo experimenta latencia o se encuentra caído, el sistema lo detecta asíncronamente a nivel de servidor.
+* En lugar de lanzar un error crítico (*Crash*), la interfaz renderiza indicadores visuales de **Offline** en la cabecera de la aplicación y continúa operando de forma resiliente con los datos de los servicios disponibles.
+
+### 3. Integración Segura Server-to-Server
+Toda la extracción de métricas sensibles y transaccionales está protegida de extremo a extremo. Las llamadas a las APIs externas se realizan exclusivamente del lado del servidor (*Server-Side*) inyectando cabeceras de autorización firmadas (`Authorization: Bearer <Secret_Key>`), impidiendo que los tokens queden expuestos en el navegador del cliente.
+
+---
+
+## 🗂️ Módulos Clave del Sistema
+
+1. **Dashboard Central:** Muestra el volumen total de reservas y tendencias dinámicas de demanda horaria y geográfica a nivel global.
+2. **Payments & Finanzas:** Monitoreo analítico de ingresos brutos, estados de transacción de pasarelas de pago externas y flujos de caja.
+3. **Ratings (Auditoría de Calidad):** Alerta en tiempo real sobre comentarios críticos (1 y 2 estrellas) ingresados en la *Feedback App*, permitiendo una rápida acción ante contingencias en el servicio.
+4. **Riders (Pasajeros):** Análisis de conversión de destinos corporativos más elegidos y algoritmos de segmentación de usuarios de riesgo o cuentas VIP.
+5. **Drivers (Choferes):** Matriz de control de rendimiento de la flota de conductores, tasas de aceptación de pools y reputación generalizada.
+6. **Settings:** Capa de configuración visual global para alternar dinámicamente entre los modos de contraste **Light / Dark Mode** optimizando la visualización en entornos de operaciones 24/7.
